@@ -6,30 +6,36 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/21 19:52:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/23 17:32:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/23 22:58:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
 #include <iostream>
+#include <cstdlib>
 
 int	main(int argc, char *argv[])
 {
 	if (argc != 2) {
 		const char *tests_valid[] = {
-			"0",
-			"c",
-			"*",
 			"+42",
 			"-42",
 			"2147483647",
 			"-2147483648",
+			"nanf",
+			"+inff",
+			"-inff",
 			"0.0f",
 			"+42.42f",
 			"-42.42f",
+			"nan",
+			"+inf",
+			"-inf",
 			"0.0",
 			"+42.42",
 			"-42.42",
+			"2147483648",
+			"-2147483649",
 			NULL,
 		};
 		std::cout << "Starting valid tests" << std::endl << std::endl;
@@ -58,7 +64,6 @@ int	main(int argc, char *argv[])
 			"-+42.42",
 			"++42.42",
 			"--42.42",
-			"2147483648",
 			NULL,
 		};
 		std::cout << std::endl << "Starting invalid tests" << std::endl
