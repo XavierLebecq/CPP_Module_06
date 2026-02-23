@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/23 11:09:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/23 11:30:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/23 12:20:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,5 @@ class ScalarConverter
 		~ScalarConverter();
 
 	public:
-		static void	convert(std::string & literal);
+		static void	convert(const std::string & literal);
 };
