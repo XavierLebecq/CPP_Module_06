@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:57:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/24 15:01:07 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/26 16:02:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	identify(Base& p)
 
 Base*	generate(void)
 {
-	Base *to_ret;
+	Base	*to_ret;
 	srand(time(NULL));
 	switch (rand() % 3)
 	{
@@ -71,7 +71,7 @@ Base*	generate(void)
 
 int	main(void)
 {
-	Base* generated = generate();
+	Base	*generated = generate();
 	identify(generated);
 	identify(*generated);
 	delete generated;
