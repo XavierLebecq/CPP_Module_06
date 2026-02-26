@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/23 11:23:01 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/23 22:57:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/26 14:56:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 #include <cmath>
 #include <limits>
 
-ScalarConverter::ScalarConverter() {} 
+ScalarConverter::ScalarConverter(){} 
 
 ScalarConverter::ScalarConverter(ScalarConverter const &copy)
 {
@@ -33,7 +33,7 @@ ScalarConverter& ScalarConverter::operator=(ScalarConverter const &rhs)
 	return (*this);
 } 
 
-ScalarConverter::~ScalarConverter() {} 
+ScalarConverter::~ScalarConverter(){} 
 
 void	int_conversion(std::string const &literal)
 {
@@ -43,18 +43,22 @@ void	int_conversion(std::string const &literal)
 	double converted_value;
 	if (literal.length() == 1 && isdigit(literal[0]) == false)
 		converted_value = static_cast<int>(literal[0]);
-	else {
+	else
+	{
 		converted_value = strtod(literal.c_str(), &end);
-		if (literal == "nan" || literal == "nanf" || literal == end) {
+		if (literal == "nan" || literal == "nanf" || literal == end)
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		}
-		if (end[0] != '\0' && (end[0] != 'f' || end[1] != '\0')) {
+		if (end[0] != '\0' && (end[0] != 'f' || end[1] != '\0'))
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		} 
 	}
-	if ((converted_value < std::numeric_limits<int>::min()) || (converted_value > std::numeric_limits<int>::max()))
+	if ((converted_value < std::numeric_limits<int>::min())
+			|| (converted_value > std::numeric_limits<int>::max()))
 		std::cout << "Impossible";
 	else 
 		std::cout << static_cast<int>(round(converted_value));
@@ -69,18 +73,23 @@ void	char_conversion(std::string const &literal)
 	double converted_value;
 	if (literal.length() == 1 && isdigit(literal[0]) == false)
 		converted_value = static_cast<char>(literal[0]);
-	else {
+	else
+	{
 		converted_value = strtod(literal.c_str(), &end);
-		if (literal == end) {
+		if (literal == end)
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		}
-		if (*end != '\0' && (end[0] != 'f' || end[1] != '\0')) {
+		if (*end != '\0' && (end[0] != 'f' || end[1] != '\0'))
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		} 
 	}
-	if (errno != 0 || converted_value < std::numeric_limits<char>::min() || converted_value > std::numeric_limits<char>::max())
+	if (errno != 0 || literal == "nan" || literal == "nanf"
+			|| converted_value < std::numeric_limits<char>::min()
+			|| converted_value > std::numeric_limits<char>::max())
 		std::cout << "Impossible";
 	else if (!isprint(static_cast<char>(converted_value)))
 		std::cout << "Non Printable";
@@ -97,13 +106,16 @@ void	float_conversion(std::string const &literal)
 	float converted_value;
 	if (literal.length() == 1 && isdigit(literal[0]) == false)
 		converted_value = static_cast<int>(literal[0]);
-	else {
+	else
+	{
 		converted_value = strtof(literal.c_str(), &end);
-		if (literal == end) {
+		if (literal == end)
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		}
-		if (*end != '\0' && (end[0] != 'f' || end[1] != '\0')) {
+		if (*end != '\0' && (end[0] != 'f' || end[1] != '\0'))
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		} 
@@ -125,13 +137,16 @@ void	double_conversion(std::string const &literal)
 	double converted_value;
 	if (literal.length() == 1 && isdigit(literal[0]) == false)
 		converted_value = static_cast<int>(literal[0]);
-	else {
+	else
+	{
 		converted_value = strtod(literal.c_str(), &end);
-		if (literal == end) {
+		if (literal == end)
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		}
-		if (*end != '\0' && (end[0] != 'f' || end[1] != '\0')) {
+		if (*end != '\0' && (end[0] != 'f' || end[1] != '\0'))
+		{
 			std::cout << "Impossible" << std::endl;
 			return;
 		} 
